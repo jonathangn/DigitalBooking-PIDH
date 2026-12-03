@@ -23,9 +23,10 @@ _Digital Booking is a travel and work-stay booking app: browse lodgings by city 
 | Tooling | Create React App, Jest | **Vite 7**, **Vitest** + Testing Library |
 | Routing & auth | Role read in components, unguarded routes, blank screens | `Guardian` route guard (`/login` with return path, non-admins → `/403`), `authReady` flag so a page reload doesn't log you out, 404 and 403 pages |
 | Errors | `console.error` only | Central `normalizeError` (network / timeout / API), `ErrorBoundary`, `ErrorState` with retry, offline banner |
-| HTTP | Ad-hoc `fetch` calls | axios client with interceptors (JWT header, logout on 401) and a `fetch` wrapper with timeout |
+| HTTP | axios plus ad-hoc `fetch` calls | One small `fetch`-based client (timeout, JWT header, typed `ApiError`, logout on expired session); axios removed |
 | Code quality | Mixed Spanish/English identifiers, dead code | English identifiers, ESLint 9 (flat config, `exhaustive-deps` as error), Prettier, `React.StrictMode` |
-| UX & performance | SweetAlert, eager images | Toast notifications, lazy images with explicit dimensions, shared `Loader` |
+| UX & performance | SweetAlert, eager images, full reload after cancelling a booking | Toast notifications, lazy images with explicit dimensions, shared `Loader`, parallel requests and in-place updates in "My bookings" |
+| State & rendering | Arrays sorted (mutated) during render, duplicated JSX | Data normalized once when it loads, `useProduct` hook, `ProductCard` component |
 | Delivery | Manual deploy | GitHub Actions: lint → format check → **tests** → build → deploy to Azure Static Web Apps; Docker + nginx image for self-hosting |
 
 <table align="center">
@@ -56,7 +57,7 @@ By default the app calls `/api/` (proxied by Vite or nginx). Point it to another
 
 ## Stack
 
-React 18, React Router 7, Context API, axios, Formik, date-fns, Leaflet (maps), Swiper, Sass. Tests with Vitest, Testing Library and jsdom.
+React 18, React Router 7, Context API, native `fetch`, Formik, date-fns, Leaflet (maps), Swiper, Sass. Tests with Vitest, Testing Library and jsdom.
 
 The API (Java, Spring Boot, MariaDB/MySQL, JWT) was a team deliverable and lives in a separate private repository.
 
