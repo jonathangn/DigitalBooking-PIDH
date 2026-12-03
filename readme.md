@@ -1,63 +1,90 @@
-# Digital Booking - Front end
+# Digital Booking — Front end
 
-_Digital Booking is a web application where you can find different suppliers for your vacation or work trips, in many locations. It allows you to view and learn more about the place, check availability based on previous reservations, create an account with email confirmation, and book. As an administrator you can create new products._
+[![CI](https://github.com/jonathangn/DigitalBooking-PIDH/actions/workflows/azure-static-web-apps-white-sea-06a73cb0f.yml/badge.svg?branch=main)](https://github.com/jonathangn/DigitalBooking-PIDH/actions)
+![React 18](https://img.shields.io/badge/React-18-61dafb)
+![Vite 7](https://img.shields.io/badge/Vite-7-646cff)
+![Vitest](https://img.shields.io/badge/tested%20with-Vitest-6e9f18)
+
+**Live demo → [pf-digitalbooking.indhub.co](https://pf-digitalbooking.indhub.co/)**
+
+_Digital Booking is a travel and work-stay booking app: browse lodgings by city and category, check availability on a calendar based on existing reservations, create an account with email confirmation, and book. Administrators can create new products._
 
 <img src="https://github.com/jonathangn/jonathangn/blob/main/images/digital-booking/Screenshot_1.png" align="middle" style="float: center"/>
 
-## Available Scripts
+## My role
 
-In the project directory, you can run:
+- **2022 — Front-end developer** in a 5-person international team (Argentina and Colombia) during Digital House's _Certified Tech Developer_ program: 4 Scrum sprints, GitLab, a Java/Spring Boot + MySQL API built by the back-end teammates. I built the React client: responsive layouts from the design team's mockups, API integration with hooks, role-based UI, form validation and front-end tests.
+- **2026 — Solo modernization** of the front end (this repository): see below.
 
-| `npm start` | `npm test` |
-| --- | --- |
-| Runs the app in the dev mode.\ Open [http://localhost:3000](http://localhost:3000) to view it in your browser. | Launches the test runner in the interactive watch mode.\ See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.|
+## What I modernized in 2026
+
+| Area | Before (2022) | Now |
+| --- | --- | --- |
+| Tooling | Create React App, Jest | **Vite 7**, **Vitest** + Testing Library |
+| Routing & auth | Role read in components, unguarded routes, blank screens | `Guardian` route guard (`/login` with return path, non-admins → `/403`), `authReady` flag so a page reload doesn't log you out, 404 and 403 pages |
+| Errors | `console.error` only | Central `normalizeError` (network / timeout / API), `ErrorBoundary`, `ErrorState` with retry, offline banner |
+| HTTP | Ad-hoc `fetch` calls | axios client with interceptors (JWT header, logout on 401) and a `fetch` wrapper with timeout |
+| Code quality | Mixed Spanish/English identifiers, dead code | English identifiers, ESLint 9 (flat config, `exhaustive-deps` as error), Prettier, `React.StrictMode` |
+| UX & performance | SweetAlert, eager images | Toast notifications, lazy images with explicit dimensions, shared `Loader` |
+| Delivery | Manual deploy | GitHub Actions: lint → format check → **tests** → build → deploy to Azure Static Web Apps; Docker + nginx image for self-hosting |
 
 <table align="center">
-<tr> 
+<tr>
 <td>
- 
- ## Run it on local
 
-_To run the project you will need install all the dependencies of the project_
+## Run it locally
 
-  ```sh
-  npm i
-  ```
-  ```sh
-  npm start
-  ```
+Requires Node 20+.
 
- <img src="https://github.com/jonathangn/jonathangn/blob/main/images/digital-booking/Screenshot_7.png"/> 
- 
-_The Frontend was made using the **React library**, which allows you to create reusable components at a good pace. The organization of folders allowed to maintain a clean and organized workspace, facilitating the work on each task throughout the sprints, the web application will be able to scale without any difficulty. Code integration is fast and seamless._
- 
- </td><td><img src="https://github.com/jonathangn/jonathangn/blob/main/images/digital-booking/Screenshot_8.png"/><img src="https://github.com/jonathangn/jonathangn/blob/main/images/digital-booking/Screenshot_10.png"/>
+```sh
+cd Frontend
+npm ci
+npm run dev        # http://localhost:3000
+```
 
- 
-## Environment 
+```sh
+npm test           # Vitest in watch mode
+npm run lint
+npm run build
+```
 
-This project was made with Java, Springboot, MySQL, JavaScript, React JS, Amazon EC2 y S3 and the DevOps were executed from GitLab. This application was made from scratch and now is avaible at Heroku [**here**](https://pi-digital-booking-fe.herokuapp.com).
- 
-Regarding the technical part, the logic was developed using the JSX Syntax, CSS and Sass. External libraries were used looking to add recurring functionality standards. Among them is SweetAlerts, Formik, Data-fns, Axios, JWT, Jest, LeafLet and others.
+By default the app calls `/api/` (proxied by Vite or nginx). Point it to another API with `VITE_API_URL`.
 
- </td>
+<img src="https://github.com/jonathangn/jonathangn/blob/main/images/digital-booking/Screenshot_7.png"/>
+
+</td><td><img src="https://github.com/jonathangn/jonathangn/blob/main/images/digital-booking/Screenshot_8.png"/><img src="https://github.com/jonathangn/jonathangn/blob/main/images/digital-booking/Screenshot_10.png"/>
+
+## Stack
+
+React 18, React Router 7, Context API, axios, Formik, date-fns, Leaflet (maps), Swiper, Sass. Tests with Vitest, Testing Library and jsdom.
+
+The API (Java, Spring Boot, MariaDB/MySQL, JWT) was a team deliverable and lives in a separate private repository.
+
+</td>
 </tr>
- </table>
+</table>
 
-## Project Structure
+## Project structure
 
-| Test | Components | Context | FuncionesJS | Helpers | Pages | Routing |
-| -- | -- | -- | -- | -- | -- | -- | 
-
-- The ***Tests*** were made with Jest and React Testing Library, fulfilling the coverage of the Frontend.
-- ***Components*** It houses reusable components. Right there, a Layout renderers header and footer on pages.
-- ***Context*** It allows certain pages to be rendered to which they have access, according to the user's role.
-- ***Functions*** It includes functions that are reused in different pages of the project.
-- ***Helpers*** Contains the API's URL created with java and deployed in AWS, now in Heroku.
-- ***Pages*** Contains seven pages mandatory of the digital product and an additional _NotFound_ 
-- ***Routing*** Contains all the navigation routes of the application developed with **React Router Dom**.
-
-The reading of the token coming from the Backend was configured to render pages according to the user's role (unassigned, registered user and administrator) without affecting the UX, animations were also added in the cards and buttons.
+| Folder | Purpose |
+| --- | --- |
+| `src/pages` | Route-level views: Home, Product, Booking, Reservations, Login, SignUp, AdminProduct, 403, 404 |
+| `src/components` | Reusable UI (Header, Footer, Layout, Loader, ErrorBoundary, Guardian, booking and admin pieces) |
+| `src/context` | Auth and data providers |
+| `src/Helpers`, `src/api` | HTTP clients, auth helpers, product API |
+| `src/routing` | Route definitions with React Router |
+| `src/utils` | Shared helpers (modal, portal, navigation, scroll) |
+| `src/__test__` | Vitest + Testing Library suites |
 
 <img src="https://github.com/jonathangn/jonathangn/blob/main/images/digital-booking/Screenshot_11.png"/>
 
+## Known limitations and next steps
+
+- The JWT is stored in `localStorage`; an httpOnly cookie would be safer. Role checks in the UI are for UX only; the API enforces authorization.
+- Tests mostly cover rendering and form input; next step is behavior tests for the booking flow and Playwright end-to-end tests.
+- Gradual migration to TypeScript.
+- Admins can create products but not yet edit or delete them.
+
+## Credits
+
+Original 2022 product built by a 5-person team at Digital House. The 2026 front-end modernization is my own work.
