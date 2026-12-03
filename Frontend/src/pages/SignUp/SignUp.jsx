@@ -3,8 +3,7 @@ import './SignUp.scss';
 import { Link } from 'react-router-dom';
 import { Context } from '../../context/Context';
 import { toast } from 'react-hot-toast';
-import axiosClient from '../../Helpers/axiosClient';
-import { normalizeError, apiErrorMessage } from '../../api/client';
+import { http, normalizeError, apiErrorMessage } from '../../api/client';
 
 function SignUp() {
   const { setWarning } = useContext(Context);
@@ -114,7 +113,7 @@ function SignUp() {
   };
 
   async function postUser() {
-    axiosClient
+    http
       .post(`usuarios`, {
         nombre: name.campo,
         apellido: lastName.campo,
@@ -133,7 +132,7 @@ function SignUp() {
         });
       })
       .catch(function (error) {
-        if (error.response?.data === 'Este email ya esta asociada con una cuenta creada') {
+        if (error?.data === 'Este email ya esta asociada con una cuenta creada') {
           setErrorCuentaYaExiste(true);
           setErrorPost(null);
           setFormSent(false);

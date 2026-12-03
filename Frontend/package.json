@@ -25,7 +25,6 @@
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.2",
-    "axios": "^0.33.0",
     "caniuse-lite": "^1.0.30001739",
     "date-fns": "^4.4.0",
     "formik": "^2.4.6",

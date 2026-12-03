@@ -1,26 +1,23 @@
 import { act, fireEvent, waitFor } from '@testing-library/react';
 import Product from '../pages/Product/Product';
 import renderWithProviders from './test-utils';
-import axiosClient from '../Helpers/axiosClient';
+import { http } from '../api/client';
 
-vi.mock('../Helpers/axiosClient', () => ({
-  __esModule: true,
-  default: { get: vi.fn() },
-  Api: '/api/',
-}));
+vi.mock('../api/client', async (importOriginal) => {
+  const actual = await importOriginal();
+  return { ...actual, http: { ...actual.http, get: vi.fn() } };
+});
 
 beforeEach(() => {
-  axiosClient.get.mockResolvedValue({
-    data: {
-      id: 1,
-      nombre: 'Producto de prueba',
-      categoria: { titulo: 'hotel' },
-      imagenes: [
-        { id: 1, urlImg: 'img1.jpg' },
-        { id: 2, urlImg: 'img2.jpg' },
-      ],
-      direccion: 'Calle 123',
-    },
+  http.get.mockResolvedValue({
+    id: 1,
+    nombre: 'Producto de prueba',
+    categoria: { titulo: 'hotel' },
+    imagenes: [
+      { id: 1, urlImg: 'img1.jpg' },
+      { id: 2, urlImg: 'img2.jpg' },
+    ],
+    direccion: 'Calle 123',
   });
 });
 

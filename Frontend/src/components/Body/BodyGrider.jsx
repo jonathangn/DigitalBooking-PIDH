@@ -2,7 +2,7 @@ import { useContext } from 'react';
 import { DataContext } from '../Context/DataContext';
 import Glider from 'react-glider';
 import 'glider-js/glider.min.css';
-import { Api } from '../../Helpers/axiosClient';
+import { API_BASE_URL as Api } from '../../api/client';
 import ErrorState from '../ErrorState/ErrorState';
 
 import scrollTo from '../../utils/scrollTo';

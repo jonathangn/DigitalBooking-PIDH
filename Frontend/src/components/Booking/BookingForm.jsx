@@ -6,10 +6,9 @@ import { BsCheck2Circle } from 'react-icons/bs';
 import { MdLocationOn } from 'react-icons/md';
 import Calendar from '../../pages/Booking/Calendar';
 import { format } from 'date-fns';
-import axiosClient from '../../Helpers/axiosClient';
 import Select from 'react-select';
 import { Context } from '../../context/Context';
-import { normalizeError, apiErrorMessage } from '../../api/client';
+import { http, normalizeError, apiErrorMessage } from '../../api/client';
 import { selectStyles, selectTheme } from '../../styles/selectTheme';
 import { ARRIVAL_OPTIONS } from '../../constants/booking';
 
@@ -26,7 +25,7 @@ function BookingForm({ onSuccess }) {
   const [bookingError, setBookingError] = useState(null);
 
   const producto = productDetail;
-  const gallery = productDetail.imagenes && productDetail.imagenes.sort((a, b) => a.id - b.id);
+  const gallery = productDetail.imagenes;
 
   return (
     <Formik
@@ -89,7 +88,7 @@ function BookingForm({ onSuccess }) {
             vacunado: values.vacunado,
           });
 
-          axiosClient
+          http
             .post('reservas', data)
             .then(function () {
               setBookingError(null);
@@ -164,8 +163,8 @@ function BookingForm({ onSuccess }) {
                   <div className="title-check-in">
                     <BsCheck2Circle />
                     <h4>
-                      Tu habitación va a estar lista para el check-in entre las 10:00 AM y las
-                      11:00 PM.
+                      Tu habitación va a estar lista para el check-in entre las 10:00 AM y las 11:00
+                      PM.
                     </h4>
                   </div>
 
@@ -205,9 +204,7 @@ function BookingForm({ onSuccess }) {
                   </div>
 
                   <div className="bottom-booking-details">
-                    <h4 className="category-title">
-                      {producto.categoria?.titulo.toUpperCase()}
-                    </h4>
+                    <h4 className="category-title">{producto.categoria?.titulo.toUpperCase()}</h4>
                     <h1>{producto.nombre}</h1>
 
                     <div className="location-booking-details">
@@ -225,9 +222,7 @@ function BookingForm({ onSuccess }) {
                       <hr className="hr-booking" />
                       <div className="check-in-check-out">
                         <h4>Check in </h4>
-                        <h4 className="datesBooking">
-                          {format(startDate, 'yyyy/MM/dd')}
-                        </h4>
+                        <h4 className="datesBooking">{format(startDate, 'yyyy/MM/dd')}</h4>
                       </div>
                       <hr className="hr-booking" />
                       <div className="check-in-check-out">
@@ -250,9 +245,7 @@ function BookingForm({ onSuccess }) {
                         </label>
                       </div>
                       <button type="sumbit">Confirmar reserva</button>
-                      {bookingError && (
-                        <div className="error-input">{bookingError}</div>
-                      )}
+                      {bookingError && <div className="error-input">{bookingError}</div>}
                     </div>
                   </div>
                 </div>

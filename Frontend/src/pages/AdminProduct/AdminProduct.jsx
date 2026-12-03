@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Api } from '../../Helpers/axiosClient';
-import { fetchJson } from '../../Helpers/fetchJson';
 import { Link } from 'react-router-dom';
 import { IoIosArrowBack } from 'react-icons/io';
 import './AdminProduct.scss';
 import ProductForm from '../../components/admin/ProductForm';
 import SuccessScreen from '../../components/common/SuccessScreen';
-import { normalizeError } from '../../api/client';
+import { http, normalizeError } from '../../api/client';
 
 function AdminProduct() {
   const [newBooking, setNewBooking] = useState(false);
@@ -16,7 +14,7 @@ function AdminProduct() {
 
   const getCategories = async () => {
     try {
-      const data = await fetchJson(Api + 'categorias');
+      const data = await http.get('categorias');
       setCategories(data);
       setCategoriesError(null);
     } catch (error) {
@@ -35,7 +33,7 @@ function AdminProduct() {
 
   const getCities = async () => {
     try {
-      const data = await fetchJson(Api + 'ubicaciones');
+      const data = await http.get('ubicaciones');
       setCities(data);
       setCitiesError(null);
     } catch (error) {

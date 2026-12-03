@@ -1,18 +1,17 @@
 import { act, fireEvent } from '@testing-library/react';
 import Login from '../pages/Login/Login';
 import renderWithProviders from './test-utils';
-import axiosClient from '../Helpers/axiosClient';
+import { http } from '../api/client';
 
-vi.mock('../Helpers/axiosClient', () => ({
-  __esModule: true,
-  default: { post: vi.fn() },
-  Api: '/api/',
-}));
+vi.mock('../api/client', async (importOriginal) => {
+  const actual = await importOriginal();
+  return { ...actual, http: { ...actual.http, post: vi.fn() } };
+});
 
 let component = null;
 
 beforeEach(() => {
-  axiosClient.post.mockRejectedValue(new Error('error'));
+  http.post.mockRejectedValue(new Error('error'));
   component = renderWithProviders(<Login />);
   expect(component.container).toBeInTheDocument();
 });
@@ -60,9 +59,7 @@ describe('Funcionamiento del formulario', () => {
     });
 
     expect(
-      await component.findByText(
-        'Ocurrió un error inesperado. Intentalo de nuevo.'
-      )
+      await component.findByText('Ocurrió un error inesperado. Intentalo de nuevo.')
     ).toBeInTheDocument();
   });
 
