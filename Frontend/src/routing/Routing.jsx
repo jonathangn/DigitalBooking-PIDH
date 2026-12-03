@@ -19,37 +19,37 @@ function Routing() {
         <ErrorBoundary>
           <Layout>
             <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/signup" element={<SignUp />} />
-            <Route path="/productos/:id" element={<Product />} />
-            <Route
-              path="/productos/:id/reserva"
-              element={
-                <Guardian>
-                  <Booking />
-                </Guardian>
-              }
-            />
-            <Route
-              path="/admin"
-              element={
-                <Guardian adminOnly>
-                  <AdminProduct />
-                </Guardian>
-              }
-            />
-            <Route
-              path="/reservations"
-              element={
-                <Guardian>
-                  <Reservations />
-                </Guardian>
-              }
-            />
-            <Route path="/403" element={<Forbidden />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<SignUp />} />
+              <Route path="/productos/:id" element={<Product />} />
+              <Route
+                path="/productos/:id/reserva"
+                element={
+                  <Guardian>
+                    <Booking />
+                  </Guardian>
+                }
+              />
+              <Route
+                path="/admin"
+                element={
+                  <Guardian adminOnly>
+                    <AdminProduct />
+                  </Guardian>
+                }
+              />
+              <Route
+                path="/reservations"
+                element={
+                  <Guardian>
+                    <Reservations />
+                  </Guardian>
+                }
+              />
+              <Route path="/403" element={<Forbidden />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
           </Layout>
         </ErrorBoundary>
       </Router>

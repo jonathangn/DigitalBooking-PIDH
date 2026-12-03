@@ -24,7 +24,15 @@ function Header() {
 
   const isSignupPage = location === '/signup';
   const isLoginPage = location === '/login';
-  const variant = isSignupPage ? 'signup' : isLoginPage ? 'login' : !auth ? 'guest' : admin ? 'admin' : 'user';
+  const variant = isSignupPage
+    ? 'signup'
+    : isLoginPage
+      ? 'login'
+      : !auth
+        ? 'guest'
+        : admin
+          ? 'admin'
+          : 'user';
 
   return (
     <nav>
