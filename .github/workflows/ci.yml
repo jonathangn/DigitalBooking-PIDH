@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches:
+      - main
+
+jobs:
+  lint_and_format_job:
+    runs-on: ubuntu-latest
+    name: Lint, test and build
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: Frontend/package-lock.json
+      - name: Install
+        working-directory: ./Frontend
+        run: npm ci
+      - name: Lint
+        working-directory: ./Frontend
+        run: npm run lint
+      - name: Format check
+        working-directory: ./Frontend
+        run: npm run format:check
+      - name: Test
+        working-directory: ./Frontend
+        run: npx vitest run
+      - name: Build
+        working-directory: ./Frontend
+        run: npm run build
