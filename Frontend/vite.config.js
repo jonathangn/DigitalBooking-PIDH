@@ -1,17 +1,24 @@
-import { defineConfig } from 'vite';
+import { defineConfig, transformWithEsbuild } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  plugins: [react()],
-  esbuild: {
-    loader: 'jsx',
-    include: /src\/.*\.jsx?$/,
-    exclude: [],
-  },
+  plugins: [
+    // Legacy .js files under src contain JSX; TypeScript files use Vite's default pipeline.
+    {
+      name: 'treat-js-files-as-jsx',
+      enforce: 'pre',
+      async transform(code, id) {
+        if (!/\/src\/.*\.js$/.test(id)) return null;
+        return transformWithEsbuild(code, id, { loader: 'jsx', jsx: 'automatic' });
+      },
+    },
+    react(),
+  ],
   test: {
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/__test__/setup.js'],
+    exclude: ['e2e/**', 'node_modules/**'],
   },
   server: {
     port: 3000,
@@ -23,7 +30,7 @@ export default defineConfig({
         rewrite: (path) => path.replace(/^\/api/, ''),
       },
     },
-    allowedHosts: ['pf-digitalbooking.indhub.co']
+    allowedHosts: ['pf-digitalbooking.indhub.co'],
   },
   base: './',
   build: {
