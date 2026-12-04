@@ -63,7 +63,7 @@ function AdminProduct() {
         <div>
           <h1>Administración</h1>
         </div>
-        <Link to="/">
+        <Link to="/" aria-label="Volver al inicio">
           <IoIosArrowBack />
         </Link>
       </div>

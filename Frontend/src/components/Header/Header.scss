@@ -64,7 +64,7 @@ nav {
     justify-content: flex-end;
 
     button {
-      color: #1dbeb4;
+      color: #0b7a73;
       background-color: var(--blanco);
       border: 1px solid var(--color-principal);
       padding: 10px;
@@ -473,4 +473,52 @@ nav {
   font-weight: 700;
   font-size: 17px;
   letter-spacing: 0.2px;
+}
+
+// Separator between sidebar links (replaces an <hr> that sat directly inside the <ul>).
+.nav-menu-items .nav-text + .nav-text {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 95%;
+    border-top: 1.5px solid #545776;
+  }
+}
+
+// Menu, close and sign-out controls are real buttons now; keep their old look.
+.hamburger-menu,
+.menu-bars,
+.close,
+.cerrar-sesion {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.hamburger-menu {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+}
+
+.menu-bars {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--blanco);
+}
+
+.close {
+  font-weight: bold;
+}
+
+.cerrar-sesion {
+  width: 100%;
+  font-weight: 700;
+  color: var(--color-3);
 }

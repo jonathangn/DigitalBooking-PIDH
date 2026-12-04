@@ -71,6 +71,7 @@ function Login() {
             <input
               className={email.error ? 'hasError' : 'noError'}
               type="email"
+              id="email"
               name="email"
               value={email.campo}
               onChange={onChangeEmail}
@@ -80,6 +81,7 @@ function Login() {
             <input
               className={password.error ? 'hasError' : 'noError'}
               type="password"
+              id="password"
               name="password"
               value={password.campo}
               onChange={onChangePassword}
@@ -94,7 +96,7 @@ function Login() {
           </form>
           <span>
             ¿Aún no tenes cuenta?{' '}
-            <Link to="/signup" style={{ color: '#5993F5' }}>
+            <Link to="/signup" style={{ color: '#3060d0' }}>
               Registrate
             </Link>{' '}
           </span>

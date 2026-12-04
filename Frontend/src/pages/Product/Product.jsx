@@ -32,7 +32,7 @@ function Product() {
           <h4>{producto.categoria?.titulo.toUpperCase()}</h4>
           <h1>{producto.nombre}</h1>
         </div>
-        <Link to="/">
+        <Link to="/" aria-label="Volver al inicio">
           <IoIosArrowBack />
         </Link>
       </div>
@@ -56,7 +56,7 @@ function Product() {
       <Gallery images={producto.imagenes} />
 
       <div className="description-product">
-        <h1>{producto.titulo}</h1>
+        {producto.titulo && <h1>{producto.titulo}</h1>}
         <p>{producto.descripcion}</p>
       </div>
 

@@ -173,6 +173,7 @@ function BookingForm({ onSuccess }) {
                   <Select
                     name="hora"
                     id="hora"
+                    aria-label="Horario estimado de llegada"
                     required
                     styles={selectStyles}
                     defaultValue={{

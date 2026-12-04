@@ -76,7 +76,7 @@ function Reservations() {
           <div>
             <h1>Mis reservas</h1>
           </div>
-          <Link to="/">
+          <Link to="/" aria-label="Volver al inicio">
             <IoIosArrowBack />
           </Link>
         </div>
@@ -92,7 +92,7 @@ function Reservations() {
           <div>
             <h1>Mis reservas</h1>
           </div>
-          <Link to="/">
+          <Link to="/" aria-label="Volver al inicio">
             <IoIosArrowBack />
           </Link>
         </div>
@@ -119,7 +119,7 @@ function Reservations() {
           <div>
             <h1>Mis reservas</h1>
           </div>
-          <Link to="/">
+          <Link to="/" aria-label="Volver al inicio">
             <IoIosArrowBack />
           </Link>
         </div>
@@ -137,22 +137,22 @@ function Reservations() {
                         <h1>{p.nombre}</h1>
                         <div className="location-reserva">
                           <MdLocationOn />
-                          <h4>{p.direccion}</h4>
+                          <h4 role="none">{p.direccion}</h4>
                         </div>
                         {reservasProducto.map((r) => {
                           return (
                             <Fragment key={r.id}>
                               <div className="check-reserva">
-                                <h4>
+                                <h4 role="none">
                                   Check-in:{r.fechaInicio} | {r.hora}
                                 </h4>
                                 <hr />
-                                <h4>Check-out: {r.fechaFinal}</h4>
+                                <h4 role="none">Check-out: {r.fechaFinal}</h4>
                               </div>
                               <div className="datos-extra-reserva">
-                                <h4>Datos extras:</h4>
-                                <h4>&quot;{r.datosExtra}&quot;</h4>
-                                <h4>
+                                <h4 role="none">Datos extras:</h4>
+                                <h4 role="none">&quot;{r.datosExtra}&quot;</h4>
+                                <h4 role="none">
                                   {r.vacunado
                                     ? 'Usted indicó que se encuentra vacunado contra el COVID-19'
                                     : 'Usted indicó que no se encuentra vacunado contra el COVID-19'}
@@ -186,9 +186,9 @@ function Reservations() {
                     </div>
                   </section>
                   <div className="btn-reserva-container">
-                    <button className="producto">
-                      <Link to={`/productos/${p.id}`}>Ver más detalle del producto</Link>
-                    </button>
+                    <Link to={`/productos/${p.id}`} className="producto">
+                      Ver más detalle del producto
+                    </Link>
                     <button
                       className="cancelar"
                       onClick={() => setPendingCancel(reservasProducto[0].id)}

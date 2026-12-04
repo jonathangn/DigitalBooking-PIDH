@@ -7,7 +7,7 @@ const Layout = ({ children, auth }) => {
     <>
       <OfflineBanner />
       <Header auth={auth} />
-      {children}
+      <main>{children}</main>
       <Footer />
     </>
   );

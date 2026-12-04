@@ -52,9 +52,13 @@
   }
 }
 
+.input-level::placeholder {
+  color: #6b6b6b;
+}
+
 .input-level {
   font-size: medium;
-  color: hsl(0, 0%, 50%);
+  color: #595959;
   padding: revert;
   height: 3em;
   border-radius: 0.3em;
@@ -86,7 +90,7 @@
 
 .seeker-button {
   color: #fff;
-  background-color: #1dbeb4;
+  background-color: #0b7a73;
   border-color: transparent;
   cursor: pointer;
   font-size: medium;
@@ -247,7 +251,7 @@
   margin-inline: auto;
 }
 
-.listing-container h1 {
+.listing-container .listing-title {
   text-align: left;
   color: #545776;
   font-size: 1.8rem;
@@ -301,7 +305,7 @@
 
 .listing-card-details h3 span {
   font-size: 1.2rem;
-  color: #1dbeb4;
+  color: #0b7a73;
 }
 
 .review-continer {
@@ -335,7 +339,7 @@
 a {
   text-decoration: none;
   font-weight: 200;
-  color: #1dbeb4;
+  color: #0b7a73;
 }
 
 .listing-card img {
@@ -362,7 +366,7 @@ a {
 }
 
 .stars-icons {
-  color: #1dbeb4;
+  color: #0b7a73;
 }
 
 .listing-card-header {
@@ -381,7 +385,7 @@ a {
 
 .listing-card-button {
   color: #fff !important;
-  background-color: #1dbeb4;
+  background-color: #0b7a73;
   border-color: transparent;
   width: 100%;
   margin-top: 1em;
@@ -711,7 +715,7 @@ a {
   .seeker-button {
     justify-content: center;
     color: #fff;
-    background-color: #1dbeb4;
+    background-color: #0b7a73;
     border-color: transparent;
     cursor: pointer;
     font-size: medium;
@@ -776,11 +780,11 @@ a {
 
   .listing-card-button {
     color: #fff !important;
-    background-color: #1dbeb4;
+    background-color: #0b7a73;
     border-color: transparent;
   }
 
-  .listing-container h1 {
+  .listing-container .listing-title {
     text-align: center;
     margin-left: initial;
   }

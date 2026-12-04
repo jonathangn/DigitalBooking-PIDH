@@ -24,7 +24,7 @@ export const selectTheme = (theme) => ({
   colors: {
     ...theme.colors,
     primary25: '#BEBEBE',
-    primary: '#1DBEB4',
+    primary: '#0b7a73',
     color: '#383B58',
     fontWeight: '700',
   },
