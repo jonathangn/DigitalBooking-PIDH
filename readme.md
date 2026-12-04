@@ -20,14 +20,15 @@ _Digital Booking is a travel and work-stay booking app: browse lodgings by city 
 
 | Area | Before (2022) | Now |
 | --- | --- | --- |
-| Tooling | Create React App, Jest | **Vite 7**, **Vitest** + Testing Library |
+| Tooling | Create React App, Jest, JavaScript only | **Vite 7**, **TypeScript** (gradual: API client, auth, hooks, context and domain types), **Vitest** + Testing Library, **Playwright** |
+| Testing | Render-only checks | Behavior tests for route guards, login and "My bookings", plus Playwright E2E of the main user journey against a mocked API |
 | Routing & auth | Role read in components, unguarded routes, blank screens | `Guardian` route guard (`/login` with return path, non-admins → `/403`), `authReady` flag so a page reload doesn't log you out, 404 and 403 pages |
 | Errors | `console.error` only | Central `normalizeError` (network / timeout / API), `ErrorBoundary`, `ErrorState` with retry, offline banner |
 | HTTP | axios plus ad-hoc `fetch` calls | One small `fetch`-based client (timeout, JWT header, typed `ApiError`, logout on expired session); axios removed |
 | Code quality | Mixed Spanish/English identifiers, dead code | English identifiers, ESLint 9 (flat config, `exhaustive-deps` as error), Prettier, `React.StrictMode` |
 | UX & performance | SweetAlert, eager images, full reload after cancelling a booking | Toast notifications, lazy images with explicit dimensions, shared `Loader`, parallel requests and in-place updates in "My bookings" |
 | State & rendering | Arrays sorted (mutated) during render, duplicated JSX | Data normalized once when it loads, `useProduct` hook, `ProductCard` component |
-| Delivery | Manual deploy | GitHub Actions: lint → format check → **tests** → build on every push and PR; self-hosted with Docker (nginx serves the build and proxies `/api`) |
+| Delivery | Manual deploy | GitHub Actions on every push and PR: lint → format check → **type check** → unit tests → build → **E2E**; self-hosted with Docker (nginx serves the build and proxies `/api`) |
 
 <table align="center">
 <tr>
@@ -45,6 +46,8 @@ npm run dev        # http://localhost:3000
 
 ```sh
 npm test           # Vitest in watch mode
+npm run test:e2e   # Playwright (first time: npx playwright install chromium)
+npm run typecheck
 npm run lint
 npm run build
 ```
@@ -57,7 +60,7 @@ By default the app calls `/api/` (proxied by Vite or nginx). Point it to another
 
 ## Stack
 
-React 18, React Router 7, Context API, native `fetch`, Formik, date-fns, Leaflet (maps), Swiper, Sass. Tests with Vitest, Testing Library and jsdom.
+React 18, React Router 7, Context API, native `fetch`, Formik, date-fns, Leaflet (maps), Swiper, Sass. TypeScript for the core modules. Tests with Vitest, Testing Library, jsdom and Playwright.
 
 The API (Java, Spring Boot, MariaDB/MySQL, JWT) was a team deliverable and lives in a separate private repository.
 
@@ -72,18 +75,20 @@ The API (Java, Spring Boot, MariaDB/MySQL, JWT) was a team deliverable and lives
 | `src/pages` | Route-level views: Home, Product, Booking, Reservations, Login, SignUp, AdminProduct, 403, 404 |
 | `src/components` | Reusable UI (Header, Footer, Layout, Loader, ErrorBoundary, Guardian, booking and admin pieces) |
 | `src/context` | Auth and data providers |
-| `src/Helpers`, `src/api` | HTTP clients, auth helpers, product API |
+| `src/api`, `src/Helpers` | Typed HTTP client, auth/session helpers, product API |
+| `src/hooks`, `src/types` | Typed data hooks and API domain types |
 | `src/routing` | Route definitions with React Router |
 | `src/utils` | Shared helpers (modal, portal, navigation, scroll) |
-| `src/__test__` | Vitest + Testing Library suites |
+| `src/__test__` | Vitest + Testing Library suites (unit and behavior) |
+| `e2e` | Playwright end-to-end tests with an in-memory mock of the API |
 
 <img src="https://github.com/jonathangn/jonathangn/blob/main/images/digital-booking/Screenshot_11.png"/>
 
 ## Known limitations and next steps
 
 - The JWT is stored in `localStorage`; an httpOnly cookie would be safer. Role checks in the UI are for UX only; the API enforces authorization.
-- Tests mostly cover rendering and form input; next step is behavior tests for the booking flow and Playwright end-to-end tests.
-- Gradual migration to TypeScript.
+- TypeScript covers the core modules; page and UI components are still JavaScript and are migrated as they are touched.
+- E2E tests run against a mocked API; booking creation (date picker flow) is not covered end to end yet.
 - Admins can create products but not yet edit or delete them.
 
 ## Credits
