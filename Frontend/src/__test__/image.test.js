@@ -19,5 +19,5 @@ test('other hosts, local paths and empty sources are left alone', () => {
 
 test('a 2x candidate is offered for high-density screens', () => {
   const { srcSet } = responsiveImage('https://i.postimg.cc/abc/x.jpg', 440);
-  expect(srcSet).toBe('/img/440/abc/x.jpg 1x, /img/1200/abc/x.jpg 2x');
+  expect(srcSet).toBe('/img/440/abc/x.jpg 1x, /img/880/abc/x.jpg 2x');
 });

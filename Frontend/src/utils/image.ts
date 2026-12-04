@@ -3,7 +3,8 @@
 // and caches the result, so the browser downloads them at the width they are shown at.
 // Third-party image CDNs such as wsrv.nl refuse to fetch from postimg.
 const RESIZABLE_HOST = 'i.postimg.cc';
-const WIDTHS = [220, 440, 650, 800, 1200] as const;
+// 880 covers the 2x version of 440 px cards on phones (DPR 1.75-2) without sending the original.
+const WIDTHS = [220, 440, 650, 880, 1200] as const;
 
 function pickWidth(width: number): number {
   return WIDTHS.find((w) => w >= width) ?? WIDTHS[WIDTHS.length - 1];
