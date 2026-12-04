@@ -19,7 +19,7 @@ function Grider() {
       <h2>Buscar por tipo de alojamiento</h2>
       <div className="grider-card">
         <Glider draggable hasDots slidesToShow={'auto'}>
-          {categories.map((category) => (
+          {categories.map((category, index) => (
             <div
               key={category.id}
               className="grider-card-item"
@@ -31,7 +31,12 @@ function Grider() {
               <img
                 src={category.urlImagen}
                 alt={category.titulo}
-                loading="lazy"
+                // The first card is the largest element above the fold on mobile:
+                // fetch it right away instead of lazily. React 18 only passes the
+                // lowercase attribute through to the DOM.
+                loading={index === 0 ? 'eager' : 'lazy'}
+                // eslint-disable-next-line react/no-unknown-property
+                fetchpriority={index === 0 ? 'high' : 'auto'}
                 width="400"
                 height="300"
               />
