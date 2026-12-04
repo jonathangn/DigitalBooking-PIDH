@@ -1,6 +1,6 @@
 # Digital Booking — Front end
 
-[![CI](https://github.com/jonathangn/DigitalBooking-PIDH/actions/workflows/azure-static-web-apps-white-sea-06a73cb0f.yml/badge.svg?branch=main)](https://github.com/jonathangn/DigitalBooking-PIDH/actions)
+[![CI](https://github.com/jonathangn/DigitalBooking-PIDH/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jonathangn/DigitalBooking-PIDH/actions)
 ![React 18](https://img.shields.io/badge/React-18-61dafb)
 ![Vite 7](https://img.shields.io/badge/Vite-7-646cff)
 ![Vitest](https://img.shields.io/badge/tested%20with-Vitest-6e9f18)
@@ -27,7 +27,7 @@ _Digital Booking is a travel and work-stay booking app: browse lodgings by city 
 | Code quality | Mixed Spanish/English identifiers, dead code | English identifiers, ESLint 9 (flat config, `exhaustive-deps` as error), Prettier, `React.StrictMode` |
 | UX & performance | SweetAlert, eager images, full reload after cancelling a booking | Toast notifications, lazy images with explicit dimensions, shared `Loader`, parallel requests and in-place updates in "My bookings" |
 | State & rendering | Arrays sorted (mutated) during render, duplicated JSX | Data normalized once when it loads, `useProduct` hook, `ProductCard` component |
-| Delivery | Manual deploy | GitHub Actions: lint → format check → **tests** → build → deploy to Azure Static Web Apps; Docker + nginx image for self-hosting |
+| Delivery | Manual deploy | GitHub Actions: lint → format check → **tests** → build on every push and PR; self-hosted with Docker (nginx serves the build and proxies `/api`) |
 
 <table align="center">
 <tr>
