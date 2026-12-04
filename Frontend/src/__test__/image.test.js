@@ -1,4 +1,4 @@
-import { optimizedImage, responsiveImage } from '../utils/image';
+import { optimizedImage, responsiveImage, widthSrcSet } from '../utils/image';
 
 test('postimg photos are served resized by our nginx at the nearest width', () => {
   const url = 'https://i.postimg.cc/X7ZFxJ2B/hoteles.jpg';
@@ -20,4 +20,11 @@ test('other hosts, local paths and empty sources are left alone', () => {
 test('a 2x candidate is offered for high-density screens', () => {
   const { srcSet } = responsiveImage('https://i.postimg.cc/abc/x.jpg', 440);
   expect(srcSet).toBe('/img/440/abc/x.jpg 1x, /img/880/abc/x.jpg 2x');
+});
+
+test('width descriptors list every resized size for the sizes attribute', () => {
+  expect(widthSrcSet('https://i.postimg.cc/abc/x.jpg')).toBe(
+    '/img/220/abc/x.jpg 220w, /img/440/abc/x.jpg 440w, /img/650/abc/x.jpg 650w, /img/880/abc/x.jpg 880w, /img/1200/abc/x.jpg 1200w'
+  );
+  expect(widthSrcSet('/images/logo.png')).toBeUndefined();
 });

@@ -33,6 +33,8 @@ function Grider() {
                 src={category.urlImagen}
                 alt={category.titulo}
                 displayWidth={440}
+                // Glider cards: 250 px up to 1140 px wide screens, up to ~330 px above.
+                sizes="(max-width: 1140px) 250px, 330px"
                 // The first card is the largest element above the fold on mobile.
                 priority={index === 0}
                 width="400"

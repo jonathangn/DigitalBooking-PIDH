@@ -32,3 +32,11 @@ export function responsiveImage(
   const large = optimizedImage(url, width * 2);
   return { src, srcSet: large === src ? undefined : `${src} 1x, ${large} 2x` };
 }
+
+// Every available width, so the browser can pick the smallest one that covers the
+// slot described by `sizes` at the screen's pixel density (e.g. 371 px x 1.75 = 650).
+export function widthSrcSet(url: string | null | undefined): string | undefined {
+  const first = optimizedImage(url, WIDTHS[0]);
+  if (!first || first === url) return undefined;
+  return WIDTHS.map((w) => `${optimizedImage(url, w)} ${w}w`).join(', ');
+}
