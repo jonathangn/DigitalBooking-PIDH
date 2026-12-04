@@ -5,6 +5,7 @@ import { GoLocation } from 'react-icons/go';
 import { BsWifi } from 'react-icons/bs';
 import { BiSwim } from 'react-icons/bi';
 import ErrorState from '../ErrorState/ErrorState';
+import OptimizedImage from '../OptimizedImage/OptimizedImage';
 
 // Ratings are stored 1–5; the card shows them on a 10-point scale.
 export function productScore(puntuaciones) {
@@ -26,7 +27,13 @@ function ProductCard({ product }) {
 
   return (
     <li className="listing-card">
-      <img src={cover} alt={product.nombre} loading="lazy" width="400" height="300" />
+      <OptimizedImage
+        src={cover}
+        alt={product.nombre}
+        displayWidth={650}
+        width="400"
+        height="300"
+      />
       <p className="icon-img">🤍</p>
       <div className="listing-card-details">
         <div className="listing-card-header ">

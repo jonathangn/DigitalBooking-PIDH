@@ -169,6 +169,7 @@ export const DataProvider = ({ children }) => {
         cities,
         setCities,
         dataReady,
+        settled,
         loading,
         gallery,
         setGallery,

@@ -10,6 +10,7 @@ import Modal from '../../utils/Modal';
 import ErrorState from '../../components/ErrorState/ErrorState';
 import Loader from '../../components/Loader/Loader';
 import { http, normalizeError } from '../../api/client';
+import { optimizedImage } from '../../utils/image';
 
 function Reservations() {
   const { decodedToken } = useContext(Context);
@@ -180,7 +181,9 @@ function Reservations() {
                       <div className="imagen-container-reserva">
                         <div
                           className="imagen-reserva"
-                          style={{ backgroundImage: `url('${imagenFrente?.urlImg ?? ''}')` }}
+                          style={{
+                            backgroundImage: `url('${optimizedImage(imagenFrente?.urlImg, 800) ?? ''}')`,
+                          }}
                         ></div>
                       </div>
                     </div>

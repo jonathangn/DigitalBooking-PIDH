@@ -3,6 +3,8 @@ import { MdLocationOn } from 'react-icons/md';
 import { Link, useParams } from 'react-router-dom';
 import PickerP from './PickerP';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+// Only the product page shows a map, so Leaflet's styles load with this chunk.
+import 'leaflet/dist/leaflet.css';
 import ErrorState from '../../components/ErrorState/ErrorState';
 import useProduct from '../../hooks/useProduct';
 import Loader from '../../components/Loader/Loader';

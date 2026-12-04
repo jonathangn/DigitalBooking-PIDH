@@ -1,0 +1,13 @@
+# Digital Booking
+
+> Demo travel and work-stay booking app (React 18 + Vite front end). Visitors browse lodgings by city and category, check availability on a calendar, create an account and book. Portfolio project: the data is sample data.
+
+## Pages
+
+- [Home](https://pf-digitalbooking.indhub.co/): search by city and dates, browse by lodging type, recommendations
+- [Sign in](https://pf-digitalbooking.indhub.co/login)
+- [Create an account](https://pf-digitalbooking.indhub.co/signup)
+
+## Source
+
+- [Front-end repository](https://github.com/jonathangn/DigitalBooking-PIDH): code, README and run instructions

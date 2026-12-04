@@ -7,7 +7,6 @@ import Home from '../pages/Home/Home';
 import '../pages/Login/Login.scss';
 import '../pages/SignUp/SignUp.scss';
 import Layout from '../components/Layout/index';
-import 'leaflet/dist/leaflet.css';
 import '../pages/Product/Product.scss';
 import '../pages/Product/Product.css';
 import '../pages/Booking/Booking.scss';
