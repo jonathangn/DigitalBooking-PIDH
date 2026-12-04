@@ -8,7 +8,7 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'srcSet'> & {
   priority?: boolean;
 };
 
-// <img> that loads a resized WebP copy and falls back to the original URL on error.
+// <img> that loads a resized copy and falls back to the original URL on error.
 function OptimizedImage({ src, displayWidth, priority = false, onError, ...rest }: Props) {
   const [failed, setFailed] = useState(false);
   const optimized = responsiveImage(src, displayWidth);

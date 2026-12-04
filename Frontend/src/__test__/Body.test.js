@@ -66,12 +66,14 @@ test('Las categorías se muestran antes que los productos', () => {
   const partial = renderBody({
     ...readyContext,
     dataReady: false,
-    categories: [{ id: 1, titulo: 'Hotel', descripcion: '', urlImagen: 'https://i.example/h.jpg' }],
+    categories: [
+      { id: 1, titulo: 'Hotel', descripcion: '', urlImagen: 'https://i.postimg.cc/abc/h.jpg' },
+    ],
     settled: { products: false, categories: true, cities: false },
   });
   const view = within(partial.container);
   const img = view.getByAltText('Hotel');
-  expect(img.getAttribute('src')).toContain('https://wsrv.nl/?url=https%3A%2F%2Fi.example%2Fh.jpg');
+  expect(img.getAttribute('src')).toBe('/img/440/abc/h.jpg');
   expect(img.getAttribute('fetchpriority')).toBe('high');
   expect(view.queryByText('Recomendaciones')).toBeNull();
 });
