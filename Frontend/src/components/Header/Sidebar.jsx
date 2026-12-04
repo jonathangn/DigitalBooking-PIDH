@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { BsFacebook, BsTwitter, BsInstagram } from 'react-icons/bs';
 import { FaLinkedinIn } from 'react-icons/fa';
@@ -24,34 +23,38 @@ function Sidebar({ sidebar, showSidebar, variant }) {
     const label = variant === 'admin' ? 'Administración' : 'Mis reservas';
     return (
       <div className={open}>
-        <ul className="nav-menu-items" onClick={showSidebar}>
-          <div className="upper-navbar">
+        <div className="nav-menu-items" onClick={showSidebar}>
+          <ul className="upper-navbar">
             <li className="navbar-toggle">
-              <p className="menu-bars" onClick={showSidebar}>
+              <button type="button" className="menu-bars" aria-label="Cerrar menú">
                 X
-              </p>
+              </button>
               <div className="avatar-mobile">
                 <div className="avatar">
-                  <h4>
+                  <h4 role="none">
                     {decodedToken?.nombre?.charAt(0).toUpperCase()}
                     {decodedToken?.apellido?.charAt(0).toUpperCase()}
                   </h4>
                 </div>
-                <h4 style={{ color: '#fff' }}>Hola, </h4>
-                <h4 style={{ color: '#383B58' }}>
+                <h4 role="none" style={{ color: '#fff' }}>
+                  Hola,{' '}
+                </h4>
+                <h4 role="none" style={{ color: '#fff' }}>
                   {decodedToken?.nombre} {decodedToken?.apellido}
                 </h4>
               </div>
             </li>
-          </div>
-          <li className="nav-text">
-            <Link to={target}>{label}</Link>
-          </li>
+          </ul>
+          <ul>
+            <li className="nav-text">
+              <Link to={target}>{label}</Link>
+            </li>
+          </ul>
           <div className="navbar-footer">
             <div className="footer-icons">
-              <h4 className="cerrar-sesion" onClick={closeSession}>
-                ¿Deseas<span style={{ color: '#1DBEB4' }}>cerrar sesión?</span>
-              </h4>
+              <button type="button" className="cerrar-sesion" onClick={closeSession}>
+                ¿Deseas<span style={{ color: '#0b7a73' }}>cerrar sesión?</span>
+              </button>
               <hr className="hr-nav" />
               <BsFacebook />
               <FaLinkedinIn />
@@ -59,7 +62,7 @@ function Sidebar({ sidebar, showSidebar, variant }) {
               <BsInstagram />
             </div>
           </div>
-        </ul>
+        </div>
       </div>
     );
   }
@@ -76,25 +79,24 @@ function Sidebar({ sidebar, showSidebar, variant }) {
 
   return (
     <div className={open}>
-      <ul className="nav-menu-items" onClick={showSidebar}>
-        <div className="upper-navbar">
+      <div className="nav-menu-items" onClick={showSidebar}>
+        <ul className="upper-navbar">
           <li className="navbar-toggle">
-            <p className="menu-bars" onClick={showSidebar}>
+            <button type="button" className="menu-bars" aria-label="Cerrar menú">
               X
-            </p>
+            </button>
             <h5>MENÚ</h5>
           </li>
-        </div>
-        {links.map((link, index) => (
-          <Fragment key={link.label}>
-            {index > 0 && <hr className="hr-header" />}
-            <li className="nav-text">
+        </ul>
+        <ul>
+          {links.map((link) => (
+            <li key={link.label} className="nav-text">
               <Link to={link.to}>{link.label}</Link>
             </li>
-          </Fragment>
-        ))}
+          ))}
+        </ul>
         <SocialIcons />
-      </ul>
+      </div>
     </div>
   );
 }

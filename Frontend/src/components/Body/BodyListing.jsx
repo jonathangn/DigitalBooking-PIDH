@@ -30,15 +30,18 @@ function ProductCard({ product }) {
       <p className="icon-img">🤍</p>
       <div className="listing-card-details">
         <div className="listing-card-header ">
-          <h4>
+          <h4 role="none">
             {product.categoria?.titulo}
             <span className="stars-icons"> ★★★★★ </span>
           </h4>
-          <h2>{product.nombre}</h2>
+          <h2 aria-level={3}>{product.nombre}</h2>
         </div>
         <div className="review-container">
           <p className="review-number">{score ?? '–'}</p>
-          <h5 className="review-text"> {scoreLabel(score)}</h5>
+          <h5 role="none" className="review-text">
+            {' '}
+            {scoreLabel(score)}
+          </h5>
         </div>
 
         <h4>
@@ -73,7 +76,7 @@ const Listing = () => {
 
   return (
     <div className="listing-container">
-      <h1>Recomendaciones</h1>
+      <h2 className="listing-title">Recomendaciones</h2>
       <ul>
         {products?.map((product) => (
           <ProductCard key={product.id} product={product} />

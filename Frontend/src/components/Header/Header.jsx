@@ -38,7 +38,7 @@ function Header() {
     <nav>
       <div className="navbar-container">
         <Link to="/" className="logo-container">
-          <img src="/images/logo.png" alt="logo" width="71" height="52" />
+          <img src="/images/logo2.svg" alt="Digital Booking" width="71" height="52" />
           <p>Sentite como en tu hogar</p>
         </Link>
 
@@ -78,21 +78,34 @@ function Header() {
               </p>
             </div>
             <div className="greetings">
-              <h4 style={{ color: '#000', opacity: '50%' }}>Hola, </h4>
-              <h4 style={{ color: '#1DBEB4' }}>
+              <h4 role="none" style={{ color: '#000', opacity: '50%' }}>
+                Hola,{' '}
+              </h4>
+              <h4 role="none" style={{ color: '#0b7a73' }}>
                 {decodedToken?.nombre} {decodedToken?.apellido}
               </h4>
             </div>
-            <h4 className="close" onClick={closeSession}>
+            <button
+              type="button"
+              className="close"
+              onClick={closeSession}
+              aria-label="Cerrar sesión"
+            >
               X
-            </h4>
+            </button>
           </div>
         )}
 
         <div className="navbar">
-          <Link to="#" className="hamburger-menu">
-            <FiMenu style={{ color: '#545776' }} onClick={showSidebar} />
-          </Link>
+          <button
+            type="button"
+            className="hamburger-menu"
+            onClick={showSidebar}
+            aria-label="Abrir menú"
+            aria-expanded={sidebar}
+          >
+            <FiMenu style={{ color: '#545776' }} aria-hidden="true" />
+          </button>
         </div>
       </div>
 

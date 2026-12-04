@@ -48,7 +48,7 @@ describe('Redirección por función manejadorBotones', () => {
   });
 
   test('Redireccion a /', async () => {
-    const logo = screen.getByAltText('logo');
+    const logo = screen.getByAltText('Digital Booking');
     const route = getRouteForAction();
 
     act(() => {
@@ -88,7 +88,7 @@ test('Comprobar manejador de botones', async () => {
   expect(component.container).not.toHaveTextContent('Iniciar sesión');
   expect(component.container).toHaveTextContent('Crear cuenta');
 
-  const logo = screen.getByAltText('logo');
+  const logo = screen.getByAltText('Digital Booking');
 
   act(() => {
     fireEvent.click(logo);
@@ -114,7 +114,7 @@ test('Comprobar manejador de botones', async () => {
   expect(component.container).not.toHaveTextContent('Crear cuenta');
   expect(component.container).toHaveTextContent('Iniciar sesión');
 
-  const logo2 = screen.getByAltText('logo');
+  const logo2 = screen.getByAltText('Digital Booking');
 
   act(() => {
     fireEvent.click(logo2);

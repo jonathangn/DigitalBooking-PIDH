@@ -76,6 +76,7 @@ const Seeker = () => {
           onChange={handleChange}
           placeholder={'🔍 ¿A dónde vamos?'}
           className="seeker-item"
+          aria-label="Destino"
           Value={value}
           isClearable={true}
         />
@@ -96,7 +97,11 @@ const Seeker = () => {
             placeholderText={'📅 Check in - Check out'}
             locale="es"
             className="input-level seeker-item"
+            ariaLabelledBy="seeker-dates-label"
           />
+          <span id="seeker-dates-label" hidden>
+            Fechas de check in y check out
+          </span>
         </div>
         <div className="">
           <button onClick={handleOnClick} className="seeker-button" type="button">

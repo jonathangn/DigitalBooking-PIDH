@@ -170,6 +170,7 @@ function SignUp() {
                 <input
                   className={name.error ? 'hasError' : 'noError'}
                   type="text"
+                  id="nombre"
                   name="nombre"
                   value={name.campo}
                   onChange={onChangeName}
@@ -187,6 +188,7 @@ function SignUp() {
                 <input
                   className={lastName.error ? 'hasError' : 'noError'}
                   type="text"
+                  id="apellido"
                   name="apellido"
                   value={lastName.campo}
                   onChange={onChangeLastName}
@@ -204,6 +206,7 @@ function SignUp() {
               <input
                 className={email.error ? 'hasError' : 'noError'}
                 type="email"
+                id="email"
                 name="email"
                 value={email.campo}
                 onChange={onChangeEmail}
@@ -221,6 +224,7 @@ function SignUp() {
               <input
                 className={password.error ? 'hasError' : 'noError'}
                 type="password"
+                id="contraseña"
                 name="contraseña"
                 value={password.campo}
                 onChange={onChangePassword}
@@ -238,6 +242,7 @@ function SignUp() {
               <input
                 className={password2.error ? 'hasError' : 'noError'}
                 type="password"
+                id="contraseña2"
                 name="contraseña2"
                 value={password2.campo}
                 onChange={onChangePassword2}
@@ -253,7 +258,7 @@ function SignUp() {
             <button type="submit">Crear cuenta</button>
             <span>
               ¿Ya tienes una cuenta?{' '}
-              <Link to="/login" style={{ color: '#5993F5' }}>
+              <Link to="/login" style={{ color: '#3060d0' }}>
                 Iniciar sesión
               </Link>{' '}
             </span>

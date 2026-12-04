@@ -12,9 +12,9 @@ exports[`Snapshot de header 1`] = `
       onClick={[Function]}
     >
       <img
-        alt="logo"
+        alt="Digital Booking"
         height="52"
-        src="/images/logo.png"
+        src="/images/logo2.svg"
         width="71"
       />
       <p>
@@ -38,16 +38,17 @@ exports[`Snapshot de header 1`] = `
     <div
       className="navbar"
     >
-      <a
+      <button
+        aria-expanded={false}
+        aria-label="Abrir menú"
         className="hamburger-menu"
-        data-discover="true"
-        href="/"
         onClick={[Function]}
+        type="button"
       >
         <svg
+          aria-hidden="true"
           fill="none"
           height="1em"
-          onClick={[Function]}
           stroke="currentColor"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -80,58 +81,58 @@ exports[`Snapshot de header 1`] = `
             y2="18"
           />
         </svg>
-      </a>
+      </button>
     </div>
   </div>
   <div
     className="nav-menu"
   >
-    <ul
+    <div
       className="nav-menu-items"
       onClick={[Function]}
     >
-      <div
+      <ul
         className="upper-navbar"
       >
         <li
           className="navbar-toggle"
         >
-          <p
+          <button
+            aria-label="Cerrar menú"
             className="menu-bars"
-            onClick={[Function]}
+            type="button"
           >
             X
-          </p>
+          </button>
           <h5>
             MENÚ
           </h5>
         </li>
-      </div>
-      <li
-        className="nav-text"
-      >
-        <a
-          data-discover="true"
-          href="/signup"
-          onClick={[Function]}
+      </ul>
+      <ul>
+        <li
+          className="nav-text"
         >
-          Crear cuenta
-        </a>
-      </li>
-      <hr
-        className="hr-header"
-      />
-      <li
-        className="nav-text"
-      >
-        <a
-          data-discover="true"
-          href="/login"
-          onClick={[Function]}
+          <a
+            data-discover="true"
+            href="/signup"
+            onClick={[Function]}
+          >
+            Crear cuenta
+          </a>
+        </li>
+        <li
+          className="nav-text"
         >
-          Iniciar sesión
-        </a>
-      </li>
+          <a
+            data-discover="true"
+            href="/login"
+            onClick={[Function]}
+          >
+            Iniciar sesión
+          </a>
+        </li>
+      </ul>
       <div
         className="icons"
       >
@@ -208,7 +209,7 @@ exports[`Snapshot de header 1`] = `
           />
         </svg>
       </div>
-    </ul>
+    </div>
   </div>
 </nav>
 `;

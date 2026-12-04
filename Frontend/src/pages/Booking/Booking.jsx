@@ -43,7 +43,7 @@ function Booking() {
             <h4>{producto.categoria?.titulo.toUpperCase()}</h4>
             <h1>{producto.nombre}</h1>
           </div>
-          <Link to="/">
+          <Link to="/" aria-label="Volver al inicio">
             <IoIosArrowBack />
           </Link>
         </div>

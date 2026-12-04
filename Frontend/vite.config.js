@@ -32,7 +32,8 @@ export default defineConfig({
     },
     allowedHosts: ['pf-digitalbooking.indhub.co'],
   },
-  base: './',
+  // Absolute base: with './' a direct visit to /productos/1 requested /productos/assets/… and got index.html back (blank page).
+  base: '/',
   build: {
     outDir: 'build',
   },

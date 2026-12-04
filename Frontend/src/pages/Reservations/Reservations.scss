@@ -299,7 +299,7 @@
     h4 {
       font-size: 1rem;
       font-weight: 500;
-      color: #858585;
+      color: #6b6b6b;
       font-style: italic;
       margin-bottom: 7px;
 
@@ -407,7 +407,10 @@
       }
     }
 
-    button {
+    button,
+    .producto {
+      display: block;
+      text-align: center;
       color: var(--blanco);
       background-color: var(--color-principal);
       border: 1px solid var(--color-principal);
@@ -442,6 +445,10 @@
         margin: 15px 0px;
         font-size: 14px;
       }
+    }
+
+    .producto:hover {
+      color: var(--color-principal);
     }
 
     .cancelar {

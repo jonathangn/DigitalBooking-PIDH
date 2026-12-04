@@ -3,7 +3,9 @@
 [![CI](https://github.com/jonathangn/DigitalBooking-PIDH/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jonathangn/DigitalBooking-PIDH/actions)
 ![React 18](https://img.shields.io/badge/React-18-61dafb)
 ![Vite 7](https://img.shields.io/badge/Vite-7-646cff)
+![TypeScript](https://img.shields.io/badge/TypeScript-gradual-3178c6)
 ![Vitest](https://img.shields.io/badge/tested%20with-Vitest-6e9f18)
+![Playwright](https://img.shields.io/badge/E2E-Playwright-2ead33)
 
 **Live demo → [pf-digitalbooking.indhub.co](https://pf-digitalbooking.indhub.co/)**
 
@@ -26,9 +28,10 @@ _Digital Booking is a travel and work-stay booking app: browse lodgings by city 
 | Errors | `console.error` only | Central `normalizeError` (network / timeout / API), `ErrorBoundary`, `ErrorState` with retry, offline banner |
 | HTTP | axios plus ad-hoc `fetch` calls | One small `fetch`-based client (timeout, JWT header, typed `ApiError`, logout on expired session); axios removed |
 | Code quality | Mixed Spanish/English identifiers, dead code | English identifiers, ESLint 9 (flat config, `exhaustive-deps` as error), Prettier, `React.StrictMode` |
-| UX & performance | SweetAlert, eager images, full reload after cancelling a booking | Toast notifications, lazy images with explicit dimensions, shared `Loader`, parallel requests and in-place updates in "My bookings" |
+| UX & performance | SweetAlert, eager images, one bundle for every page, full reload after cancelling a booking | Toast notifications, route-based code splitting (Leaflet and the other pages load on demand), the first visible image fetched with high priority and the rest lazily, year-long caching of hashed assets, shared `Loader`, parallel requests and in-place updates in "My bookings" |
+| Accessibility | Unlabeled inputs, clickable `div`/`h4` controls, low-contrast brand color | Labeled form controls, real buttons with accessible names for the menu and sign-out, valid list and heading structure, a `<main>` landmark, brand teal darkened to meet WCAG AA contrast; checked with axe-core |
 | State & rendering | Arrays sorted (mutated) during render, duplicated JSX | Data normalized once when it loads, `useProduct` hook, `ProductCard` component |
-| Delivery | Manual deploy | GitHub Actions on every push and PR: lint → format check → **type check** → unit tests → build → **E2E**; self-hosted with Docker (nginx serves the build and proxies `/api`) |
+| Delivery | Manual deploy | GitHub Actions on every push and PR: lint → format check → **type check** → unit tests → build → **E2E**; self-hosted with Docker (nginx serves the build, proxies `/api` and sets security headers) |
 
 <table align="center">
 <tr>
