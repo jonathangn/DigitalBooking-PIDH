@@ -7,9 +7,11 @@
     "test": "vitest",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint src --ext .js,.jsx",
-    "format": "prettier --write \"src/**/*.{js,jsx,scss,css,json}\"",
-    "format:check": "prettier --check \"src/**/*.{js,jsx,scss,css,json}\""
+    "lint": "eslint src e2e",
+    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,scss,css,json}\" \"e2e/**/*.js\"",
+    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,scss,css,json}\" \"e2e/**/*.js\"",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test"
   },
   "browserslist": {
     "production": [
@@ -46,9 +48,12 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.65.2",
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.3.0",
     "@testing-library/user-event": "^13.5.0",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
     "eslint": "^9.39.5",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
@@ -56,6 +61,8 @@
     "jsdom": "^29.1.1",
     "prettier": "^3.9.6",
     "react-test-renderer": "^18.3.1",
+    "typescript": "~5.9",
+    "typescript-eslint": "^8.74.0",
     "vitest": "^3.2.4"
   },
   "overrides": {

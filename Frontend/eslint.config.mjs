@@ -2,14 +2,16 @@ import js from "@eslint/js";
 import globals from "globals";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
+import tseslint from "typescript-eslint";
 
 export default [
-    { ignores: ["build/**", "node_modules/**"] },
+    { ignores: ["build/**", "node_modules/**", "test-results/**", "playwright-report/**"] },
     js.configs.recommended,
-    { files: ["**/*.{js,jsx}"], ...react.configs.flat.recommended },
-    { files: ["**/*.{js,jsx}"], ...reactHooks.configs.flat.recommended },
+    ...tseslint.configs.recommended.map((config) => ({ ...config, files: ["**/*.{ts,tsx}"] })),
+    { files: ["**/*.{js,jsx,ts,tsx}"], ...react.configs.flat.recommended },
+    { files: ["**/*.{js,jsx,ts,tsx}"], ...reactHooks.configs.flat.recommended },
     {
-        files: ["**/*.{js,jsx}"],
+        files: ["**/*.{js,jsx,ts,tsx}"],
         languageOptions: {
             globals: {
                 ...globals.browser,
@@ -30,9 +32,13 @@ export default [
         settings: { react: { version: "detect" } },
     },
     {
-        files: ["src/api/**/*.{js,jsx}"],
+        files: ["src/api/**/*.{js,jsx,ts,tsx}"],
         rules: {
             "no-console": ["error", { allow: ["error", "warn"] }],
         },
+    },
+    {
+        files: ["e2e/**/*.js", "playwright.config.js"],
+        languageOptions: { globals: { ...globals.node } },
     },
 ];

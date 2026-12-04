@@ -1,44 +1,65 @@
 import { getToken, logout } from '../Helpers/auth';
 
-export const API_BASE_URL = import.meta.env.VITE_API_URL || '/api/';
+export const API_BASE_URL: string = import.meta.env.VITE_API_URL || '/api/';
+
+/** HTTP status, or a client-side failure that never reached the server. */
+export type ApiErrorStatus = number | 'NETWORK' | 'TIMEOUT';
 
 export class ApiError extends Error {
-  constructor(status, message = '', data = null) {
+  status: ApiErrorStatus;
+  data: unknown;
+  /** Set by createProductWithImages when the product saved but an image did not. */
+  imagesFailed?: boolean;
+
+  constructor(status: ApiErrorStatus, message = '', data: unknown = null) {
     super(message);
     this.status = status;
     this.data = data;
   }
 
-  get isNetworkError() {
+  get isNetworkError(): boolean {
     return this.status === 'NETWORK';
   }
 
-  get isTimeout() {
+  get isTimeout(): boolean {
     return this.status === 'TIMEOUT';
   }
 }
 
 const TIMEOUT_MS = 10000;
 
-function isAbortError(error) {
+interface ErrorLike {
+  name?: string;
+  code?: string;
+  message?: string;
+  status?: number;
+  statusText?: string;
+  data?: unknown;
+  response?: { status?: number; statusText?: string; data?: unknown };
+}
+
+function isAbortError(error: ErrorLike | undefined): boolean {
   return error?.name === 'AbortError' || error?.code === 'ERR_CANCELED';
 }
 
-function isNetworkError(error) {
+function isNetworkError(error: unknown): boolean {
+  const e = error as ErrorLike | undefined;
   return (
     error instanceof TypeError ||
-    error?.code === 'ERR_NETWORK' ||
-    error?.code === 'ECONNABORTED' ||
-    /failed to fetch|networkerror/i.test(error?.message || '')
+    e?.code === 'ERR_NETWORK' ||
+    e?.code === 'ECONNABORTED' ||
+    /failed to fetch|networkerror/i.test(e?.message || '')
   );
 }
 
-export function normalizeError(error) {
+/** Turns anything thrown by fetch, parsing or the API into an ApiError. */
+export function normalizeError(error: unknown): ApiError {
   if (error instanceof ApiError) {
     return error;
   }
+  const e = error as ErrorLike | undefined;
 
-  if (isAbortError(error)) {
+  if (isAbortError(e)) {
     console.error(error);
     return new ApiError('TIMEOUT', 'La conexión tardó demasiado. Intentalo de nuevo.');
   }
@@ -51,9 +72,9 @@ export function normalizeError(error) {
     );
   }
 
-  const status = error?.response?.status ?? error?.status;
-  const statusText = error?.response?.statusText ?? error?.statusText ?? error?.message;
-  const data = error?.response?.data ?? error?.data;
+  const status = e?.response?.status ?? e?.status;
+  const statusText = e?.response?.statusText ?? e?.statusText ?? e?.message;
+  const data = e?.response?.data ?? e?.data;
 
   if (status) {
     console.error(error);
@@ -64,12 +85,15 @@ export function normalizeError(error) {
   return new ApiError(0, 'Ocurrió un error inesperado. Intentalo de nuevo.');
 }
 
-function authHeaders() {
+function authHeaders(): Record<string, string> {
   const token = getToken();
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
-export async function fetchJsonTimeout(url, options = {}) {
+export async function fetchJsonTimeout<T = unknown>(
+  url: string,
+  options: RequestInit = {}
+): Promise<T> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
@@ -77,7 +101,7 @@ export async function fetchJsonTimeout(url, options = {}) {
     const response = await fetch(url, { ...options, signal: controller.signal });
 
     const bodyText = await response.text();
-    let body = null;
+    let body: unknown = null;
     try {
       body = bodyText ? JSON.parse(bodyText) : null;
     } catch {
@@ -88,7 +112,7 @@ export async function fetchJsonTimeout(url, options = {}) {
       throw new ApiError(response.status, response.statusText, body);
     }
 
-    return body;
+    return body as T;
   } catch (error) {
     throw normalizeError(error);
   } finally {
@@ -96,16 +120,18 @@ export async function fetchJsonTimeout(url, options = {}) {
   }
 }
 
-function resolveUrl(path) {
+function resolveUrl(path: string): string {
   if (/^https?:\/\//.test(path) || path.startsWith('/')) return path;
   return API_BASE_URL + path;
 }
 
-async function request(method, path, body) {
+type Method = 'GET' | 'POST' | 'PUT' | 'DELETE';
+
+async function request<T>(method: Method, path: string, body?: unknown): Promise<T> {
   const hasBody = body !== undefined;
   const hadToken = Boolean(getToken());
   try {
-    return await fetchJsonTimeout(resolveUrl(path), {
+    return await fetchJsonTimeout<T>(resolveUrl(path), {
       method,
       headers: {
         ...(hasBody ? { 'Content-Type': 'application/json' } : {}),
@@ -128,17 +154,18 @@ async function request(method, path, body) {
  * Every method resolves to the parsed JSON body and rejects with an ApiError.
  */
 export const http = {
-  get: (path) => request('GET', path),
-  post: (path, body) => request('POST', path, body),
-  put: (path, body) => request('PUT', path, body),
-  delete: (path) => request('DELETE', path),
+  get: <T = unknown>(path: string) => request<T>('GET', path),
+  post: <T = unknown>(path: string, body?: unknown) => request<T>('POST', path, body),
+  put: <T = unknown>(path: string, body?: unknown) => request<T>('PUT', path, body),
+  delete: <T = unknown>(path: string) => request<T>('DELETE', path),
 };
 
-export function logError(...args) {
+export function logError(...args: unknown[]): void {
   console.error(...args);
 }
 
-export function apiErrorMessage(error) {
+/** User-facing (Spanish) message for an ApiError. */
+export function apiErrorMessage(error: ApiError | null | undefined): string | null {
   if (!error) return null;
   if (error.isTimeout) return 'La conexión tardó demasiado. Intentalo de nuevo.';
   if (error.isNetworkError) return 'No pudimos conectarnos. Revisá tu conexión e intentá de nuevo.';
