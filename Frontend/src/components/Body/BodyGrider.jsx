@@ -4,6 +4,7 @@ import Glider from 'react-glider';
 import 'glider-js/glider.min.css';
 import { API_BASE_URL as Api } from '../../api/client';
 import ErrorState from '../ErrorState/ErrorState';
+import OptimizedImage from '../OptimizedImage/OptimizedImage';
 
 import scrollTo from '../../utils/scrollTo';
 
@@ -28,15 +29,12 @@ function Grider() {
                 setFilter(Api + `productos/categoria/${category.id}`);
               }}
             >
-              <img
+              <OptimizedImage
                 src={category.urlImagen}
                 alt={category.titulo}
-                // The first card is the largest element above the fold on mobile:
-                // fetch it right away instead of lazily. React 18 only passes the
-                // lowercase attribute through to the DOM.
-                loading={index === 0 ? 'eager' : 'lazy'}
-                // eslint-disable-next-line react/no-unknown-property
-                fetchpriority={index === 0 ? 'high' : 'auto'}
+                displayWidth={440}
+                // The first card is the largest element above the fold on mobile.
+                priority={index === 0}
                 width="400"
                 height="300"
               />

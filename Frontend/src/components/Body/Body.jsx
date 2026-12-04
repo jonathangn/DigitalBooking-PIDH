@@ -8,18 +8,16 @@ import Loader from '../Loader/Loader';
 import './Body.css';
 
 function Body() {
-  const { dataReady } = useContext(DataContext);
+  const { settled } = useContext(DataContext);
 
-  if (!dataReady) {
-    return <Loader />;
-  }
-
+  // Each section renders as soon as its own request finishes, so the category photos
+  // (the largest element on mobile) don't wait for the product list.
   return (
     <div className="body">
       <div className="body-container">
         <Seeker />
-        <Grider />
-        <Listing />
+        {settled.categories ? <Grider /> : <Loader />}
+        {settled.products && <Listing />}
       </div>
     </div>
   );

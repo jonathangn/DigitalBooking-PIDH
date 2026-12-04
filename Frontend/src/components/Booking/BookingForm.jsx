@@ -11,6 +11,7 @@ import { Context } from '../../context/Context';
 import { http, normalizeError, apiErrorMessage } from '../../api/client';
 import { selectStyles, selectTheme } from '../../styles/selectTheme';
 import { ARRIVAL_OPTIONS } from '../../constants/booking';
+import { optimizedImage } from '../../utils/image';
 
 function BookingForm({ onSuccess }) {
   const { decodedToken } = useContext(Context);
@@ -200,7 +201,9 @@ function BookingForm({ onSuccess }) {
                   <div className="image-container">
                     <div
                       className="image"
-                      style={{ backgroundImage: `url(${gallery && gallery[0].urlImg})` }}
+                      style={{
+                        backgroundImage: `url(${optimizedImage(gallery && gallery[0].urlImg, 800)})`,
+                      }}
                     ></div>
                   </div>
 

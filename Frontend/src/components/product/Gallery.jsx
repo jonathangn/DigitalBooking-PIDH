@@ -4,6 +4,8 @@ import { Autoplay } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { IoIosArrowDropleftCircle, IoIosArrowDroprightCircle } from 'react-icons/io';
 import Modal from '../../utils/Modal';
+import OptimizedImage from '../OptimizedImage/OptimizedImage';
+import { optimizedImage } from '../../utils/image';
 
 function Gallery({ images }) {
   const items = images || [];
@@ -40,23 +42,24 @@ function Gallery({ images }) {
   return (
     <>
       <div className="wrapper">
-        <img
+        <OptimizedImage
           src={mainImg}
           alt=""
           className="main-block"
+          displayWidth={800}
+          priority
           width="800"
           height="600"
-          fetchPriority="high"
         />
 
         <div className="random">
           {GalleryR.map((img, index) => (
-            <img
+            <OptimizedImage
               key={index}
               src={img.urlImg}
               alt=""
               className="img-next"
-              loading="lazy"
+              displayWidth={400}
               width="400"
               height="300"
             />
@@ -82,11 +85,11 @@ function Gallery({ images }) {
         >
           {gallery.map((img, index) => (
             <SwiperSlide key={index}>
-              <img
+              <OptimizedImage
                 src={img}
                 alt=""
                 className="img-swiper"
-                loading="lazy"
+                displayWidth={800}
                 width="800"
                 height="600"
               />
@@ -106,7 +109,13 @@ function Gallery({ images }) {
             <button id="modal-gallery" className="modal-gallery-x" onClick={toggleModal}>
               X
             </button>
-            <img src={mainImgM} alt="" className="main-img" width="800" height="600" />
+            <img
+              src={optimizedImage(mainImgM, 1200)}
+              alt=""
+              className="main-img"
+              width="800"
+              height="600"
+            />
 
             <span className="arrows">
               <IoIosArrowDropleftCircle className="left-aw" onClick={prevImg} />
@@ -124,7 +133,7 @@ function Gallery({ images }) {
                 <img
                   style={{ cursor: 'pointer' }}
                   key={index}
-                  src={img}
+                  src={optimizedImage(img, 300)}
                   alt=""
                   className="img-next"
                   onClick={() => setMainImgM(img)}
