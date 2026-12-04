@@ -1,7 +1,11 @@
 import { useEffect, useState, createContext } from 'react';
-import { fetchJson } from '../../Helpers/fetchJson';
-import { Api } from '../../Helpers/axiosClient';
-import { normalizeError } from '../../api/client';
+import { http, normalizeError, API_BASE_URL } from '../../api/client';
+
+// Sort a product's images once, when the data arrives, instead of mutating props during render.
+const withSortedImages = (product) =>
+  product?.imagenes
+    ? { ...product, imagenes: [...product.imagenes].sort((a, b) => a.id - b.id) }
+    : product;
 
 export const DataContext = createContext();
 
@@ -19,7 +23,7 @@ export const DataProvider = ({ children }) => {
     gallery: true,
     productDetail: false,
   });
-  const [filter, setFilter] = useState(Api + 'productos');
+  const [filter, setFilter] = useState(API_BASE_URL + 'productos');
   const [gallery, setGallery] = useState([]);
   const [booking, setBooking] = useState([]);
 
@@ -42,8 +46,8 @@ export const DataProvider = ({ children }) => {
   const getDataProducts = async () => {
     setLoading((prev) => ({ ...prev, products: true }));
     try {
-      const data = await fetchJson(filter);
-      setProducts(data);
+      const data = await http.get(filter);
+      setProducts(data.map(withSortedImages));
       setProductsError(null);
     } catch (error) {
       setProductsError(normalizeError(error));
@@ -56,7 +60,7 @@ export const DataProvider = ({ children }) => {
   const getData = async () => {
     setLoading((prev) => ({ ...prev, gallery: true }));
     try {
-      const data = await fetchJson(Api + 'productos');
+      const data = await http.get('productos');
       setGallery(data.map((p) => p.imagenes));
       setGalleryError(null);
     } catch (error) {
@@ -69,7 +73,7 @@ export const DataProvider = ({ children }) => {
   const getCategories = async () => {
     setLoading((prev) => ({ ...prev, categories: true }));
     try {
-      const data = await fetchJson(Api + 'categorias');
+      const data = await http.get('categorias');
       setCategories(data);
       setCategoriesError(null);
     } catch (error) {
@@ -83,7 +87,7 @@ export const DataProvider = ({ children }) => {
   const getCities = async () => {
     setLoading((prev) => ({ ...prev, cities: true }));
     try {
-      const data = await fetchJson(Api + 'ubicaciones');
+      const data = await http.get('ubicaciones');
       setCities(data);
       setCitiesError(null);
     } catch (error) {
@@ -97,10 +101,10 @@ export const DataProvider = ({ children }) => {
   const getAllBooking = async () => {
     setLoading((prev) => ({ ...prev, booking: true }));
     try {
-      const data = await fetchJson(Api + 'reservas');
+      const data = await http.get('reservas');
       setBooking(data);
-      setStartDates(data.map((p) => p.fechaInicio));
-      setEndDates(data.map((p) => p.fechaFinal));
+      setStartDates(data.map((p) => p.fechaInicio).sort());
+      setEndDates(data.map((p) => p.fechaFinal).sort());
       setBookingError(null);
     } catch (error) {
       setBookingError(normalizeError(error));
@@ -113,8 +117,8 @@ export const DataProvider = ({ children }) => {
     if (!id) return;
     setLoading((prev) => ({ ...prev, productDetail: true }));
     try {
-      const data = await fetchJson(Api + 'productos/' + id);
-      setProductDetail(data);
+      const data = await http.get('productos/' + id);
+      setProductDetail(withSortedImages(data));
       setProductBookings(data.reservas || []);
       setProductDetailError(null);
     } catch (error) {

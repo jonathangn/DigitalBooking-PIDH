@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Formik, Form, Field, ErrorMessage, useFormikContext } from 'formik';
 import Select from 'react-select';
-import { getToken } from '../../Helpers/auth';
 import { normalizeError, apiErrorMessage } from '../../api/client';
 import { createProductWithImages } from '../../api/products';
 import { selectStyles, selectTheme } from '../../styles/selectTheme';
@@ -155,7 +154,7 @@ function ProductForm({
     const payload = buildProductPayload(valores);
     const imageUrls = inputs.map((item) => item.urlImg.trim());
 
-    createProductWithImages(payload, imageUrls, getToken())
+    createProductWithImages(payload, imageUrls)
       .then(() => {
         setCreationError(null);
         setImageError(null);

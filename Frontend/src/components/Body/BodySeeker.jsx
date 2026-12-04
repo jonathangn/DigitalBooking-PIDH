@@ -1,7 +1,7 @@
 import { useContext, useState } from 'react';
 import { DataContext } from '../Context/DataContext';
 import Select from 'react-select';
-import { Api } from '../../Helpers/axiosClient';
+import { API_BASE_URL as Api } from '../../api/client';
 import DatePicker, { registerLocale } from 'react-datepicker';
 import { format } from 'date-fns';
 import es from 'date-fns/locale/es';
@@ -20,12 +20,6 @@ const Seeker = () => {
   const dateRange = useContext(DataContext);
   const startDate = dateRange.startDate;
   const endDate = dateRange.endDate;
-
-  const startDates = useContext(DataContext);
-  const endDates = useContext(DataContext);
-
-  startDates.startDates && startDates.startDates.sort();
-  endDates.endDates && endDates.endDates.sort();
 
   function handleChange(e) {
     setValue(e);

@@ -1,35 +1,18 @@
-import axiosClient from '../Helpers/axiosClient';
-import { normalizeError } from './client';
+import { http } from './client';
 
-function authHeaders(token) {
-  return token ? { Authorization: `Bearer ${token}` } : {};
-}
-
-export async function createProductWithImages(payload, images, token) {
-  const headers = authHeaders(token);
-
-  let response;
-  try {
-    response = await axiosClient.post('productos', JSON.stringify(payload), { headers });
-  } catch (error) {
-    throw normalizeError(error);
-  }
+export async function createProductWithImages(payload, images) {
+  const product = await http.post('productos', payload);
 
   try {
     await Promise.all(
       (images || []).map((urlImg) =>
-        axiosClient.post(
-          'imagenes',
-          { titulo: '', urlImg, producto: { id: response.data.id } },
-          { headers }
-        )
+        http.post('imagenes', { titulo: '', urlImg, producto: { id: product.id } })
       )
     );
   } catch (error) {
-    const normalized = normalizeError(error);
-    normalized.imagesFailed = true;
-    throw normalized;
+    error.imagesFailed = true;
+    throw error;
   }
 
-  return response.data;
+  return product;
 }

@@ -1,14 +1,11 @@
-import { useState, useEffect } from 'react';
-import {
-  IoIosArrowBack,
-} from 'react-icons/io';
+import { IoIosArrowBack } from 'react-icons/io';
 import { MdLocationOn } from 'react-icons/md';
 import { Link, useParams } from 'react-router-dom';
 import PickerP from './PickerP';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import axiosClient from '../../Helpers/axiosClient';
 import ErrorState from '../../components/ErrorState/ErrorState';
-import { normalizeError } from '../../api/client';
+import useProduct from '../../hooks/useProduct';
+import Loader from '../../components/Loader/Loader';
 import ShareModal from '../../components/product/ShareModal';
 import Gallery from '../../components/product/Gallery';
 
@@ -17,39 +14,15 @@ import './Product.css';
 
 function Product() {
   const { id } = useParams();
-  const [producto, setProducto] = useState({});
-  const [loading, setLoading] = useState(true);
-  const [productError, setProductError] = useState(null);
+  const { product: producto, loading, error: productError, retry } = useProduct(id);
   const coords = [producto?.latitud, producto?.longitud];
 
-  async function getProducto() {
-    setProductError(null);
-    try {
-      const result = await axiosClient.get(`productos/${id}`);
-      setProducto(result.data);
-    } catch (err) {
-      setProductError(normalizeError(err));
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch, state set after await
-    getProducto();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- fetch on mount; read `id` via getProducto
-  }, []);
-
   if (loading) {
-    return (
-      <div className="loading-data">
-        <h3>Cargando...</h3>
-      </div>
-    );
+    return <Loader />;
   }
 
   if (productError) {
-    return <ErrorState error={productError} onRetry={getProducto} />;
+    return <ErrorState error={productError} onRetry={retry} />;
   }
 
   return (

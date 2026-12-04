@@ -9,3 +9,5 @@ promotion/
 Testing/
 webServer/
 Infraestructura/
+node_modules/
+**/node_modules

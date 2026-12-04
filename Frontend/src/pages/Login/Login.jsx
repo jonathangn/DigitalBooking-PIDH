@@ -2,8 +2,7 @@ import React, { useContext } from 'react';
 import './Login.scss';
 import { Link, useNavigate } from 'react-router-dom';
 import { Context } from '../../context/Context';
-import axiosClient from '../../Helpers/axiosClient';
-import { normalizeError, apiErrorMessage } from '../../api/client';
+import { http, normalizeError, apiErrorMessage } from '../../api/client';
 
 function Login() {
   const { warning, setToken } = useContext(Context);
@@ -26,13 +25,13 @@ function Login() {
 
   async function postUser() {
     setErrorPost(null);
-    axiosClient
+    http
       .post(`authenticate`, {
         email: email.campo,
         password: password.campo,
       })
-      .then(function (response) {
-        setToken(response.data.jwt);
+      .then(function (data) {
+        setToken(data.jwt);
         navigate('/');
       })
       .catch(function (error) {

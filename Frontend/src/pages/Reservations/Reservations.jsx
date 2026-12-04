@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext } from 'react';
+import { Fragment, useState, useEffect, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { IoIosArrowBack } from 'react-icons/io';
 import getRouteForAction from '../../utils/navigation';
@@ -7,9 +7,9 @@ import { Context } from '../../context/Context';
 import { MdLocationOn } from 'react-icons/md';
 import { toast } from 'react-hot-toast';
 import Modal from '../../utils/Modal';
-import axiosClient from '../../Helpers/axiosClient';
 import ErrorState from '../../components/ErrorState/ErrorState';
-import { normalizeError } from '../../api/client';
+import Loader from '../../components/Loader/Loader';
+import { http, normalizeError } from '../../api/client';
 
 function Reservations() {
   const { decodedToken } = useContext(Context);
@@ -20,69 +20,53 @@ function Reservations() {
     navigate(getRouteForAction(evento));
   }
 
-  const [hayReserva, setHayReserva] = useState(false);
-  const [hayProductos, setHayProductos] = useState(false);
-  const [productos, setProductos] = useState();
-  const [reserva, setReserva] = useState();
+  const [productos, setProductos] = useState([]);
+  const [reserva, setReserva] = useState([]);
   const [reservaError, setReservaError] = useState(null);
   const [pendingCancel, setPendingCancel] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const hayReserva = reserva.length > 0 && productos.length > 0;
 
   async function getReserva() {
+    if (!decodedToken?.id) return;
     setReservaError(null);
-    axiosClient
-      .get(`reservas/usuario/${decodedToken?.id}`)
-      .then(function (response) {
-        setReserva(response.data);
-
-        const productosTemp = [];
-
-        response.data.forEach((item) => {
-          axiosClient
-            .get(`productos/${item.producto.id}`)
-            .then(function (responsePro) {
-              productosTemp.push(responsePro.data);
-
-              if (response.data.length !== productosTemp.length) {
-                setTimeout(1000);
-                setHayProductos(false);
-                setHayReserva(false);
-              } else {
-                setHayProductos(true);
-                setHayReserva(true);
-                setProductos(productosTemp);
-              }
-            })
-.catch(function () {
-            toast.error('No se pudo cancelar la reserva. Intentalo nuevamente.');
-          });
-        });
-      })
-      .catch(function (err) {
-        setReservaError(normalizeError(err));
-      });
+    try {
+      const reservas = await http.get(`reservas/usuario/${decodedToken.id}`);
+      // One request per distinct product, in parallel (a user can book the same product twice).
+      const productIds = [...new Set(reservas.map((r) => r.producto.id))];
+      const products = await Promise.all(productIds.map((id) => http.get(`productos/${id}`)));
+      setReserva(reservas);
+      setProductos(products);
+    } catch (err) {
+      setReservaError(normalizeError(err));
+    } finally {
+      setLoading(false);
+    }
   }
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch, state set after await
     getReserva();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- deps cover `decodedToken`; getReserva recreated each render
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- refetch when the session changes
   }, [decodedToken]);
 
-  function confirmarCancelacion() {
-    axiosClient
-      .delete(`reservas/${pendingCancel}`)
-      .then(function () {
-        if (productos === undefined || reserva.length === 0) {
-          setHayReserva(false);
-          setHayProductos(false);
-        }
-        setPendingCancel(null);
-        toast.success('Tu reserva ha sido cancelada.');
-        setTimeout(() => {
-          window.location.reload();
-        }, 1800);
-      })
-      .catch(function () {});
+  async function confirmarCancelacion() {
+    const id = pendingCancel;
+    try {
+      await http.delete(`reservas/${id}`);
+      const remaining = reserva.filter((r) => r.id !== id);
+      setReserva(remaining);
+      setProductos((prev) => prev.filter((p) => remaining.some((r) => r.producto.id === p.id)));
+      toast.success('Tu reserva ha sido cancelada.');
+    } catch {
+      toast.error('No se pudo cancelar la reserva. Intentalo nuevamente.');
+    } finally {
+      setPendingCancel(null);
+    }
+  }
+
+  if (loading && decodedToken?.id) {
+    return <Loader />;
   }
 
   if (reservaError) {
@@ -141,86 +125,80 @@ function Reservations() {
         </div>
         <div className="reservas">
           <div className="reservas-container">
-            {hayReserva &&
-              hayProductos &&
-              productos &&
-              reserva.length === productos.length &&
-              productos.map((p) => {
-                let idReserva = reserva.find((item) => item.producto.id === p.id);
-                let imagenFrente = p.imagenes.find((item) => item.titulo === 'frente1');
-                return (
-                  <div key={p.id} className="reservas-items-container">
-                    <section className="reserva-item">
-                      <div className="info-reserva">
-                        <div className="text-container-reserva">
-                          <h1>{p.nombre}</h1>
-                          <div className="location-reserva">
-                            <MdLocationOn />
-                            <h4>{p.direccion}</h4>
-                          </div>
-                          {hayReserva &&
-                            hayProductos &&
-                            reserva &&
-                            reserva
-                              .filter((r) => r.producto.id === p.id)
-                              .map((r) => {
-                                return (
-                                  <>
-                                    <div className="check-reserva">
-                                      <h4>
-                                        Check-in:{r.fechaInicio} | {r.hora}
-                                      </h4>
-                                      <hr />
-                                      <h4>Check-out: {r.fechaFinal}</h4>
-                                    </div>
-                                    <div className="datos-extra-reserva">
-                                      <h4>Datos extras:</h4>
-                                      <h4>&quot;{r.datosExtra}&quot;</h4>
-                                      <h4>
-                                        {r.vacunado
-                                          ? 'Usted indicó que se encuentra vacunado contra el COVID-19'
-                                          : 'Usted indicó que no se encuentra vacunado contra el COVID-19'}
-                                      </h4>
-                                    </div>
-                                  </>
-                                );
-                              })}
-                          <div className="caracteristicas-reserva">
-                            {p.caracteristicas &&
-                              p.caracteristicas.map((c) => {
-                                return (
-                                  <>
-                                    <img
-                                      src={c.icono}
-                                      alt={c.nombre}
-                                      loading="lazy"
-                                      width="42"
-                                      height="42"
-                                    />
-                                  </>
-                                );
-                              })}
-                          </div>
+            {productos.map((p) => {
+              const reservasProducto = reserva.filter((r) => r.producto.id === p.id);
+              const imagenFrente =
+                p.imagenes?.find((item) => item.titulo === 'frente1') ?? p.imagenes?.[0];
+              return (
+                <div key={p.id} className="reservas-items-container">
+                  <section className="reserva-item">
+                    <div className="info-reserva">
+                      <div className="text-container-reserva">
+                        <h1>{p.nombre}</h1>
+                        <div className="location-reserva">
+                          <MdLocationOn />
+                          <h4>{p.direccion}</h4>
                         </div>
-                        <div className="imagen-container-reserva">
-                          <div
-                            className="imagen-reserva"
-                            style={{ backgroundImage: `url('${imagenFrente.urlImg}')` }}
-                          ></div>
+                        {reservasProducto.map((r) => {
+                          return (
+                            <Fragment key={r.id}>
+                              <div className="check-reserva">
+                                <h4>
+                                  Check-in:{r.fechaInicio} | {r.hora}
+                                </h4>
+                                <hr />
+                                <h4>Check-out: {r.fechaFinal}</h4>
+                              </div>
+                              <div className="datos-extra-reserva">
+                                <h4>Datos extras:</h4>
+                                <h4>&quot;{r.datosExtra}&quot;</h4>
+                                <h4>
+                                  {r.vacunado
+                                    ? 'Usted indicó que se encuentra vacunado contra el COVID-19'
+                                    : 'Usted indicó que no se encuentra vacunado contra el COVID-19'}
+                                </h4>
+                              </div>
+                            </Fragment>
+                          );
+                        })}
+                        <div className="caracteristicas-reserva">
+                          {p.caracteristicas &&
+                            p.caracteristicas.map((c) => {
+                              return (
+                                <img
+                                  key={c.id ?? c.nombre}
+                                  src={c.icono}
+                                  alt={c.nombre}
+                                  loading="lazy"
+                                  width="42"
+                                  height="42"
+                                />
+                              );
+                            })}
                         </div>
                       </div>
-                    </section>
-                    <div className="btn-reserva-container">
-                      <button className="producto">
-                        <Link to={`/productos/${p.id}`}>Ver más detalle del producto</Link>
-                      </button>
-                      <button className="cancelar" onClick={() => setPendingCancel(idReserva.id)}>
-                        Cancelar reserva
-                      </button>
+                      <div className="imagen-container-reserva">
+                        <div
+                          className="imagen-reserva"
+                          style={{ backgroundImage: `url('${imagenFrente?.urlImg ?? ''}')` }}
+                        ></div>
+                      </div>
                     </div>
+                  </section>
+                  <div className="btn-reserva-container">
+                    <button className="producto">
+                      <Link to={`/productos/${p.id}`}>Ver más detalle del producto</Link>
+                    </button>
+                    <button
+                      className="cancelar"
+                      onClick={() => setPendingCancel(reservasProducto[0].id)}
+                    >
+                      Cancelar reserva
+                    </button>
                   </div>
-                );
-              })}
+                </div>
+              );
+            })}
           </div>
         </div>
         <Modal modalActive={pendingCancel !== null}>
