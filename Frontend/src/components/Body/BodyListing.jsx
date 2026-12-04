@@ -30,7 +30,9 @@ function ProductCard({ product }) {
       <OptimizedImage
         src={cover}
         alt={product.nombre}
-        displayWidth={650}
+        displayWidth={440}
+        // Full card width (~90vw) on phones up to 508 px, a fixed 240 px column above.
+        sizes="(max-width: 508px) 90vw, 240px"
         width="400"
         height="300"
       />
